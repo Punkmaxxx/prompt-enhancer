@@ -144,7 +144,7 @@ class PromptEnhancerApp:
                                     ft.Icon(ft.Icons.INFO_OUTLINE, size=18, color=THEME["text_muted"]),
                                     ft.Text("v1.0.0", size=12, color=THEME["text_muted"]),
                                 ], spacing=4),
-                                padding=ft.padding.symmetric(horizontal=12, vertical=4),
+                                padding=ft.Padding.symmetric(horizontal=12, vertical=4),
                                 border=ft.border.all(1, THEME["border"]),
                                 border_radius=20,
                             ),
@@ -161,7 +161,7 @@ class PromptEnhancerApp:
                 ],
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             ),
-            padding=ft.padding.symmetric(horizontal=24, vertical=12),
+            padding=ft.Padding.symmetric(horizontal=24, vertical=12),
             bgcolor=THEME["surface"],
             border=ft.border.only(bottom=ft.BorderSide(1, THEME["border"])),
         )
@@ -184,7 +184,7 @@ class PromptEnhancerApp:
             focused_bgcolor=THEME["surface"],
             bgcolor=THEME["surface"],
             fill_color=THEME["surface"],
-            content_padding=ft.padding.all(16),
+            content_padding=ft.Padding.all(16),
             text_style=ft.TextStyle(font_family="monospace"),
             shift_enter=True,
             on_submit=lambda _: self._do_enhance(),
@@ -202,7 +202,7 @@ class PromptEnhancerApp:
             controls=[
                 ft.Container(
                     content=ft.Text(ex, size=11, color=THEME["text_muted"], no_wrap=False),
-                    padding=ft.padding.symmetric(horizontal=10, vertical=5),
+                    padding=ft.Padding.symmetric(horizontal=10, vertical=5),
                     border=ft.border.all(1, THEME["border"]),
                     border_radius=16,
                     bgcolor=THEME["surface"],
@@ -246,7 +246,7 @@ class PromptEnhancerApp:
             style=ft.ButtonStyle(
                 bgcolor=THEME["accent"],
                 shape=ft.RoundedRectangleBorder(radius=12),
-                padding=ft.padding.symmetric(horizontal=24, vertical=14),
+                padding=ft.Padding.symmetric(horizontal=24, vertical=14),
                 elevation={"pressed": 0, "": 2},
                 shadow_color=THEME["accent"] + ",0.3",
             ),
@@ -257,7 +257,7 @@ class PromptEnhancerApp:
             content=ft.Text("Clear", size=13, color=THEME["text_muted"]),
             style=ft.ButtonStyle(
                 shape=ft.RoundedRectangleBorder(radius=10),
-                padding=ft.padding.symmetric(horizontal=16, vertical=10),
+                padding=ft.Padding.symmetric(horizontal=16, vertical=10),
             ),
             on_click=lambda _: self._clear(),
         )
@@ -291,7 +291,7 @@ class PromptEnhancerApp:
                 ],
                 spacing=0,
             ),
-            padding=ft.padding.all(24),
+            padding=ft.Padding.all(24),
             expand=True,
         )
 
@@ -303,7 +303,7 @@ class PromptEnhancerApp:
                 ft.Icon(ft.Icons.LABEL_OUTLINE, size=14, color=THEME["text_muted"]),
                 ft.Text("domain", size=12, weight=ft.FontWeight.W_500, color=THEME["text_muted"]),
             ], spacing=4),
-            padding=ft.padding.symmetric(horizontal=10, vertical=4),
+            padding=ft.Padding.symmetric(horizontal=10, vertical=4),
             border_radius=16,
             bgcolor=THEME["surface"],
             border=ft.border.all(1, THEME["border"]),
@@ -314,7 +314,7 @@ class PromptEnhancerApp:
                 ft.Icon(ft.Icons.MEMORY, size=14, color=THEME["green"]),
                 ft.Text("LLM", size=12, weight=ft.FontWeight.W_500, color=THEME["green"]),
             ], spacing=4),
-            padding=ft.padding.symmetric(horizontal=10, vertical=4),
+            padding=ft.Padding.symmetric(horizontal=10, vertical=4),
             border_radius=16,
             bgcolor=THEME["success_bg"],
             border=ft.border.all(1, "rgba(63,185,80,0.2)"),
@@ -363,7 +363,7 @@ class PromptEnhancerApp:
                 scroll=ft.ScrollMode.AUTO,
                 expand=True,
             ),
-            padding=ft.padding.all(20),
+            padding=ft.Padding.all(20),
             bgcolor=THEME["surface"],
             border_radius=12,
             border=ft.border.all(1, THEME["border"]),
@@ -380,7 +380,7 @@ class PromptEnhancerApp:
                 spacing=0,
                 expand=True,
             ),
-            padding=ft.padding.all(24),
+            padding=ft.Padding.all(24),
             expand=True,
             visible=False,
             animate=ft.animation.Animation(300, "ease"),
@@ -450,7 +450,7 @@ class PromptEnhancerApp:
                 ],
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             ),
-            padding=ft.padding.symmetric(horizontal=24, vertical=8),
+            padding=ft.Padding.symmetric(horizontal=24, vertical=8),
             bgcolor=THEME["surface"],
             border=ft.border.only(top=ft.BorderSide(1, THEME["border"])),
         )
@@ -542,7 +542,7 @@ class PromptEnhancerApp:
                     spacing=0,
                     width=400,
                 ),
-                padding=ft.padding.all(8),
+                padding=ft.Padding.all(8),
             ),
             actions=[
                 ft.TextButton(

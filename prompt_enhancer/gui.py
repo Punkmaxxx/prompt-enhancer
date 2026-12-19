@@ -98,13 +98,13 @@ class PromptEnhancerApp:
                 on_primary=ft.Colors.WHITE,
                 primary_container=ft.Colors.BLUE_900,
                 secondary=ft.Colors.GREY_400,
-                surface=ft.Colors.from_hex(THEME["surface"]),
-                on_surface=ft.Colors.from_hex(THEME["text"]),
-                surface_container_highest=ft.Colors.from_hex(THEME["surface"]),
-                background=ft.Colors.from_hex(THEME["bg"]),
-                on_background=ft.Colors.from_hex(THEME["text"]),
-                outline=ft.Colors.from_hex(THEME["border"]),
-                outline_variant=ft.Colors.from_hex(THEME["border"]),
+                surface=THEME["surface"],
+                on_surface=THEME["text"],
+                surface_container_highest=THEME["surface"],
+                background=THEME["bg"],
+                on_background=THEME["text"],
+                outline=THEME["border"],
+                outline_variant=THEME["border"],
             ),
             use_material3=True,
         )
@@ -251,7 +251,7 @@ class PromptEnhancerApp:
                 shape=ft.RoundedRectangleBorder(radius=12),
                 padding=ft.padding.symmetric(horizontal=24, vertical=14),
                 elevation={"pressed": 0, "": 2},
-                shadow_color=ft.Colors.with_opacity(0.3, THEME["accent"]),
+                shadow_color=THEME["accent"] + ",0.3",
             ),
             on_click=lambda _: self._do_enhance(),
         )
@@ -402,7 +402,7 @@ class PromptEnhancerApp:
                             size=13, color=THEME["text_muted"]),
                     ft.Container(height=8),
                     ft.Text("Ctrl+Enter to enhance", size=11,
-                            color=ft.Colors.with_opacity(0.4, THEME["text_muted"])),
+                            color=THEME["text_muted"] + ",0.4"),
                 ],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
             ),
@@ -449,7 +449,7 @@ class PromptEnhancerApp:
                         spacing=6,
                     ),
                     ft.Text("Enter a prompt and press Enhance or Ctrl+Enter",
-                            size=11, color=ft.Colors.with_opacity(0.5, THEME["text_muted"])),
+                            size=11, color=THEME["text_muted"] + ",0.5"),
                 ],
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             ),
@@ -682,7 +682,7 @@ class PromptEnhancerApp:
             ft.Icon(ft.Icons.LABEL_OUTLINE, size=14, color=dom_color),
             ft.Text(result.domain.capitalize(), size=12, weight=ft.FontWeight.W_500, color=dom_color),
         ], spacing=4)
-        self.domain_badge.border = ft.border.all(1, ft.Colors.with_opacity(0.3, dom_color))
+        self.domain_badge.border = ft.border.all(1, dom_color + ",0.3")
 
         method_color = THEME["green"] if result.method == "llm" else THEME["orange"]
         method_icon = ft.Icons.MEMORY if result.method == "llm" else ft.Icons.ARTICLE_OUTLINED
@@ -745,7 +745,7 @@ class PromptEnhancerApp:
                         spacing=6,
                     ),
                     ft.Text("Ctrl+Enter to enhance", size=11,
-                            color=ft.Colors.with_opacity(0.5, THEME["text_muted"])),
+                            color=THEME["text_muted"] + ",0.5"),
                 ],
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             )

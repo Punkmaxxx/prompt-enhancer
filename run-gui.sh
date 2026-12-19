@@ -4,25 +4,28 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# Locate the venv Python
+# ── Locate venv Python ──────────────────────────────────────────────
 if [ -f .venv/bin/python ]; then
     PYTHON=".venv/bin/python"
 elif [ -f .venv/Scripts/python.exe ]; then
-    PYTHON=".venv/Scripts/python.exe"        # Windows fallback
+    PYTHON=".venv/Scripts/python.exe"          # Windows fallback
 else
-    echo "❌ Virtual environment not found. Create one first:"
-    echo "   python3 -m venv .venv"
-    echo "   source .venv/bin/activate"
-    echo "   pip install -e '.[gui]'"
-    exit 1
+    echo "📦 Creating virtual environment..."
+    python3 -m venv .venv
+    if [ -f .venv/bin/python ]; then
+        PYTHON=".venv/bin/python"
+    else
+        echo "❌ Failed to create venv. Do it manually:"
+        echo "   python3 -m venv .venv"
+        exit 1
+    fi
 fi
 
-# Verify dependencies
+# ── Auto-install missing deps ───────────────────────────────────────
 if ! "$PYTHON" -c "import flet, requests" 2>/dev/null; then
-    echo "❌ Missing dependencies. Install them with:"
-    echo "   source .venv/bin/activate"
-    echo "   pip install -e '.[gui]'"
-    exit 1
+    echo "📦 Installing dependencies (flet, requests, typer, rich...)..."
+    "$PYTHON" -m pip install -e ".[gui]" -q 2>&1 | tail -3
+    echo "✅ Dependencies installed"
 fi
 
 exec "$PYTHON" -m prompt_enhancer.gui "$@"

@@ -756,7 +756,7 @@ class PromptEnhancerApp:
 
     def _show_snack(self, message: str, color: str = THEME["text_muted"]) -> None:
         """Show a snackbar notification."""
-        self.page.show_snack_bar(
+        self.page.show_dialog(
             ft.SnackBar(
                 content=ft.Text(message, size=13, color=THEME["text"]),
                 bgcolor=color,

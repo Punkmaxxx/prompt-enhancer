@@ -398,10 +398,10 @@ def build_table_window():
                        row_background=True, width=-1, height=220):
 
             dpg.add_table_column(label="Product", width_stretch=True)
-            dpg.add_table_column(label="Category", width_fixed=120)
-            dpg.add_table_column(label="Price", width_fixed=80)
-            dpg.add_table_column(label="Stock", width_fixed=70)
-            dpg.add_table_column(label="Rating", width_fixed=70)
+            dpg.add_table_column(label="Category", width_fixed=True, init_width_or_weight=120)
+            dpg.add_table_column(label="Price", width_fixed=True, init_width_or_weight=80)
+            dpg.add_table_column(label="Stock", width_fixed=True, init_width_or_weight=70)
+            dpg.add_table_column(label="Rating", width_fixed=True, init_width_or_weight=70)
 
             products = [
                 ("Quantum Widget", "Electronics", "$249.99", "142", "4.8★"),

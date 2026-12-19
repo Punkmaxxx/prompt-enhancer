@@ -92,7 +92,6 @@ class PromptEnhancerApp:
         """Build a custom dark theme."""
         return ft.Theme(
             color_scheme_seed=THEME["accent"],
-            brightness=ft.Brightness.DARK,
             color_scheme=ft.ColorScheme(
                 primary=ft.Colors.BLUE_400,
                 on_primary=ft.Colors.WHITE,

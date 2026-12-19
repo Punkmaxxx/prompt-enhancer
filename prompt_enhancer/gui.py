@@ -146,7 +146,7 @@ class PromptEnhancerApp:
                                     ft.Text("v1.0.0", size=12, color=THEME["text_muted"]),
                                 ], spacing=4),
                                 padding=ft.Padding.symmetric(horizontal=12, vertical=4),
-                                border=ft.border.all(1, THEME["border"]),
+                                border=ft.Border.all(1, THEME["border"]),
                                 border_radius=20,
                             ),
                             ft.IconButton(
@@ -164,7 +164,7 @@ class PromptEnhancerApp:
             ),
             padding=ft.Padding.symmetric(horizontal=24, vertical=12),
             bgcolor=THEME["surface"],
-            border=ft.border.only(bottom=ft.BorderSide(1, THEME["border"])),
+            border=ft.Border.only(bottom=ft.BorderSide(1, THEME["border"])),
         )
 
         # ── Input panel ────────────────────────────────────────────
@@ -204,7 +204,7 @@ class PromptEnhancerApp:
                 ft.Container(
                     content=ft.Text(ex, size=11, color=THEME["text_muted"], no_wrap=False),
                     padding=ft.Padding.symmetric(horizontal=10, vertical=5),
-                    border=ft.border.all(1, THEME["border"]),
+                    border=ft.Border.all(1, THEME["border"]),
                     border_radius=16,
                     bgcolor=THEME["surface"],
                     on_click=lambda _, e=ex: self._set_example(e),
@@ -307,7 +307,7 @@ class PromptEnhancerApp:
             padding=ft.Padding.symmetric(horizontal=10, vertical=4),
             border_radius=16,
             bgcolor=THEME["surface"],
-            border=ft.border.all(1, THEME["border"]),
+            border=ft.Border.all(1, THEME["border"]),
         )
 
         self.method_badge = ft.Container(
@@ -318,7 +318,7 @@ class PromptEnhancerApp:
             padding=ft.Padding.symmetric(horizontal=10, vertical=4),
             border_radius=16,
             bgcolor=THEME["success_bg"],
-            border=ft.border.all(1, "rgba(63,185,80,0.2)"),
+            border=ft.Border.all(1, "rgba(63,185,80,0.2)"),
         )
 
         self.copy_btn = ft.IconButton(
@@ -367,7 +367,7 @@ class PromptEnhancerApp:
             padding=ft.Padding.all(20),
             bgcolor=THEME["surface"],
             border_radius=12,
-            border=ft.border.all(1, THEME["border"]),
+            border=ft.Border.all(1, THEME["border"]),
             expand=True,
         )
 
@@ -423,7 +423,7 @@ class PromptEnhancerApp:
                 ft.Container(
                     content=input_panel,
                     width=420,
-                    border=ft.border.only(right=ft.BorderSide(1, THEME["border"])),
+                    border=ft.Border.only(right=ft.BorderSide(1, THEME["border"])),
                 ),
                 result_area,
             ],
@@ -453,7 +453,7 @@ class PromptEnhancerApp:
             ),
             padding=ft.Padding.symmetric(horizontal=24, vertical=8),
             bgcolor=THEME["surface"],
-            border=ft.border.only(top=ft.BorderSide(1, THEME["border"])),
+            border=ft.Border.only(top=ft.BorderSide(1, THEME["border"])),
         )
 
         # ── Assemble page ─────────────────────────────────────────
@@ -558,7 +558,7 @@ class PromptEnhancerApp:
             ],
             actions_alignment=ft.MainAxisAlignment.END,
             bgcolor=THEME["surface"],
-            border=ft.border.all(1, THEME["border"]),
+            border=ft.Border.all(1, THEME["border"]),
         )
 
     def _open_settings(self) -> None:
@@ -611,7 +611,7 @@ class PromptEnhancerApp:
                 ft.Icon(ft.Icons.MEMORY, size=14, color=THEME["green"]),
                 ft.Text("LLM", size=12, weight=ft.FontWeight.W_500, color=THEME["green"]),
             ], spacing=4)
-            self.method_badge.border = ft.border.all(1, "rgba(63,185,80,0.2)")
+            self.method_badge.border = ft.Border.all(1, "rgba(63,185,80,0.2)")
             self.method_badge.bgcolor = THEME["success_bg"]
             self._set_status("LLM mode — will fall back to template if unavailable")
         else:
@@ -619,7 +619,7 @@ class PromptEnhancerApp:
                 ft.Icon(ft.Icons.ARTICLE_OUTLINED, size=14, color=THEME["orange"]),
                 ft.Text("Template", size=12, weight=ft.FontWeight.W_500, color=THEME["orange"]),
             ], spacing=4)
-            self.method_badge.border = ft.border.all(1, "rgba(210,153,34,0.2)")
+            self.method_badge.border = ft.Border.all(1, "rgba(210,153,34,0.2)")
             self.method_badge.bgcolor = "rgba(210,153,34,0.1)"
             self._set_status("Template mode — no LLM required")
         self.method_badge.update()
@@ -680,7 +680,7 @@ class PromptEnhancerApp:
             ft.Icon(ft.Icons.LABEL_OUTLINE, size=14, color=dom_color),
             ft.Text(result.domain.capitalize(), size=12, weight=ft.FontWeight.W_500, color=dom_color),
         ], spacing=4)
-        self.domain_badge.border = ft.border.all(1, dom_color + ",0.3")
+        self.domain_badge.border = ft.Border.all(1, dom_color + ",0.3")
 
         method_color = THEME["green"] if result.method == "llm" else THEME["orange"]
         method_icon = ft.Icons.MEMORY if result.method == "llm" else ft.Icons.ARTICLE_OUTLINED

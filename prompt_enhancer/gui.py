@@ -209,7 +209,7 @@ class PromptEnhancerApp:
                     bgcolor=THEME["surface"],
                     on_click=lambda _, e=ex: self._set_example(e),
                     ink=True,
-                    animate=ft.animation.Animation(150, "ease"),
+                    animate=ft.Animation(150, "ease"),
                 )
                 for ex in examples
             ],
@@ -384,7 +384,7 @@ class PromptEnhancerApp:
             padding=ft.Padding.all(24),
             expand=True,
             visible=False,
-            animate=ft.animation.Animation(300, "ease"),
+            animate=ft.Animation(300, "ease"),
         )
 
         # Placeholder when no result
@@ -406,7 +406,7 @@ class PromptEnhancerApp:
             ),
             expand=True,
             visible=True,
-            animate=ft.animation.Animation(300, "ease"),
+            animate=ft.Animation(300, "ease"),
         )
 
         # Stack placeholder and result

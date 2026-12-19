@@ -113,6 +113,7 @@ class PromptEnhancerApp:
         self.page = page
         page.title = "Prompt Enhancer"
         page.theme = self.build_theme()
+        page.theme_mode = ft.ThemeMode.DARK
         page.bgcolor = THEME["bg"]
         page.padding = 0
         page.window.width = 1100

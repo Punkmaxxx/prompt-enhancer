@@ -376,7 +376,7 @@ def build_drawing_window():
             # Lines & curves
             dpg.draw_line((20, 140), (200, 180), color=C_ACCENT, thickness=3)
             dpg.draw_arrow((220, 160), (380, 140), color=C_GREEN, thickness=2, size=12)
-            dpg.draw_bezier_curve((20, 240), (100, 150), (300, 300), (480, 220),
+            dpg.draw_bezier_cubic((20, 240), (100, 150), (300, 300), (480, 220),
                                   color=C_CYAN, thickness=2)
 
             # Text

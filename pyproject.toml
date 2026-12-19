@@ -18,6 +18,7 @@ dependencies = [
 [project.scripts]
 prompt-enhancer = "prompt_enhancer.cli:app"
 prompt-enhancer-gui = "prompt_enhancer.gui:main"
+prompt-enhancer-dpg = "prompt_enhancer.dpg_gui:main"
 
 [project.optional-dependencies]
 gui = [

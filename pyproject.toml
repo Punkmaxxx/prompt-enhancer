@@ -1,0 +1,34 @@
+[project]
+name = "prompt-enhancer"
+version = "1.0.0"
+description = "Transform lazy prompts into robust, structured LLM prompts with ROLE, ASSIGNMENT, TASKS, and more."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Punkmaxxx" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.28",
+    "typer>=0.9",
+    "rich>=13.0",
+    "pydantic>=2.0",
+]
+
+[project.scripts]
+prompt-enhancer = "prompt_enhancer.cli:app"
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.23",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.6",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["prompt_enhancer*"]

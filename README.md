@@ -26,14 +26,43 @@ pip install prompt-enhancer
 pip install 'prompt-enhancer[web]'
 
 # CLI: enhance a prompt
-prompt-enhancer "write a business plan for a coffee shop near a university campus"
+prompt-enhancer enhance "write a business plan for a coffee shop near a university campus"
 
 # Pipe input
-echo "explain quantum computing in simple terms" | prompt-enhancer
+echo "explain quantum computing in simple terms" | prompt-enhancer enhance
 
 # Launch web UI
 prompt-enhancer serve
 ```
+
+## 🖥️ Desktop GUI
+
+Launch the beautiful **Flet** desktop app:
+
+```bash
+prompt-enhancer-gui
+```
+
+Or directly:
+
+```bash
+python -m prompt_enhancer.gui
+```
+
+![GUI screenshot coming soon]
+
+The GUI features:
+- **Two-pane layout** — Input panel on the left, enhanced output on the right
+- **Dark theme** — Premium Material 3 dark design matching the web UI
+- **Quick example chips** — Click any example to try it instantly
+- **LLM / Template toggle** — Switch between AI-powered and template-based enhancement
+- **Domain badge** — See which domain was detected (business, coding, writing, etc.)
+- **Method badge** — Know whether LLM or template was used
+- **One-click copy** — Copy the enhanced prompt to your clipboard
+- **Settings dialog** — Configure LM Studio URL, model, and temperature
+- **Connection test** — Verify your LLM endpoint from within the app
+- **Keyboard shortcuts** — `Ctrl+Enter` to enhance, `Tab` between fields
+- **Status bar** — Always know what's happening
 
 ## 📋 CLI Usage
 

@@ -17,8 +17,12 @@ dependencies = [
 
 [project.scripts]
 prompt-enhancer = "prompt_enhancer.cli:app"
+prompt-enhancer-gui = "prompt_enhancer.gui:main"
 
 [project.optional-dependencies]
+gui = [
+    "flet>=1.0",
+]
 web = [
     "fastapi>=0.100",
     "uvicorn[standard]>=0.23",

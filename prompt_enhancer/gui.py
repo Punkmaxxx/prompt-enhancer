@@ -178,10 +178,16 @@ class PromptEnhancerApp:
             text_size=14,
             color=THEME["text"],
             cursor_color=THEME["accent"],
-            border_color=THEME["border"],
-            border_width=1.5,
-            border_radius=12,
-            focused_border_color=THEME["accent"],
+            border={
+                ft.ControlState.DEFAULT: ft.OutlineInputBorder(
+                    border_radius=12,
+                    side=ft.BorderSide(1.5, THEME["border"]),
+                ),
+                ft.ControlState.FOCUSED: ft.OutlineInputBorder(
+                    border_radius=12,
+                    side=ft.BorderSide(1.5, THEME["accent"]),
+                ),
+            },
             focused_bgcolor=THEME["surface"],
             bgcolor=THEME["surface"],
             fill_color=THEME["surface"],
@@ -273,26 +279,26 @@ class PromptEnhancerApp:
                     ft.Container(height=8),
                     ft.Text("Quick examples", size=11, color=THEME["text_muted"]),
                     example_chips,
-                    ft.Container(height=12),
-                    ft.Divider(height=1, color=THEME["border"]),
-                    ft.Container(height=8),
+                    ft.Container(height=4),
+                    ft.Row(
+                        controls=[clear_btn, self.enhance_btn],
+                        spacing=8,
+                        alignment=ft.MainAxisAlignment.END,
+                    ),
+                    ft.Container(height=2),
                     ft.Row(
                         controls=[
-                            ft.Row(
-                                controls=[self.method_toggle, method_label],
-                                spacing=8,
-                            ),
-                            ft.Row(
-                                controls=[clear_btn, self.enhance_btn],
-                                spacing=8,
-                            ),
+                            self.method_toggle,
+                            method_label,
                         ],
-                        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                        spacing=6,
+                        alignment=ft.MainAxisAlignment.START,
                     ),
                 ],
                 spacing=0,
+                scroll=ft.ScrollMode.AUTO,
             ),
-            padding=ft.Padding.all(24),
+            padding=ft.Padding.symmetric(horizontal=24, vertical=16),
             expand=True,
         )
 
@@ -422,7 +428,7 @@ class PromptEnhancerApp:
             controls=[
                 ft.Container(
                     content=input_panel,
-                    width=420,
+                    width=380,
                     border=ft.Border.only(right=ft.BorderSide(1, THEME["border"])),
                 ),
                 result_area,
@@ -473,7 +479,7 @@ class PromptEnhancerApp:
         page.update()
 
         # Focus input field
-        self.input_field.focus()
+        self.page.run_task(self.input_field.focus)
 
     # ── Settings dialog ─────────────────────────────────────────────
 
@@ -599,7 +605,7 @@ class PromptEnhancerApp:
     def _set_example(self, text: str) -> None:
         """Fill the input with an example prompt."""
         self.input_field.value = text
-        self.input_field.focus()
+        self.page.run_task(self.input_field.focus)
         self.input_field.update()
 
     def _on_method_change(self, e) -> None:
@@ -716,7 +722,7 @@ class PromptEnhancerApp:
         self.output_field.value = ""
         self.placeholder.visible = True
         self.result_card.visible = False
-        self.input_field.focus()
+        self.page.run_task(self.input_field.focus)
         self._set_status("Cleared — ready for a new prompt")
         self.page.update()
 

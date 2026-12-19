@@ -76,6 +76,8 @@ class PromptEnhancerApp:
         self.output_field: Optional[ft.Markdown] = None
         self.enhance_btn: Optional[ft.FilledTonalButton] = None
         self.method_toggle: Optional[ft.Switch] = None
+        self.domain_dropdown: Optional[ft.Dropdown] = None
+        self.selected_domain: Optional[str] = None
         self.domain_badge: Optional[ft.Container] = None
         self.method_badge: Optional[ft.Container] = None
         self.copy_btn: Optional[ft.IconButton] = None
@@ -197,30 +199,38 @@ class PromptEnhancerApp:
             on_submit=lambda _: self._do_enhance(),
         )
 
-        # Quick examples
-        examples = [
-            "write a business plan for a coffee shop",
-            "explain quantum computing simply",
-            "draft a cover letter for a senior dev role",
-            "summarise this article about AI",
+        # Domain / category dropdown
+        domain_options = [
+            ("auto", "Auto-detect"),
+            ("business", "Business"),
+            ("career", "Career"),
+            ("writing", "Writing & Emails"),
+            ("meetings", "Meetings & Planning"),
+            ("coding", "Coding & Technical"),
+            ("summary", "Summary"),
+            ("research", "Research & Analysis"),
+            ("education", "Education"),
+            ("lifestyle", "Lifestyle"),
+            ("creative", "Creative"),
         ]
 
-        example_chips = ft.Row(
-            controls=[
-                ft.Container(
-                    content=ft.Text(ex, size=11, color=THEME["text_muted"], no_wrap=False),
-                    padding=ft.Padding.symmetric(horizontal=10, vertical=5),
-                    border=ft.Border.all(1, THEME["border"]),
-                    border_radius=16,
-                    bgcolor=THEME["surface"],
-                    on_click=lambda _, e=ex: self._set_example(e),
-                    ink=True,
-                    animate=ft.Animation(150, "ease"),
-                )
-                for ex in examples
+        self.domain_dropdown = ft.Dropdown(
+            value="auto",
+            label="Prompt Category",
+            hint_text="Select a category or leave as Auto-detect",
+            options=[
+                ft.DropdownOption(key=k, text=v)
+                for k, v in domain_options
             ],
-            spacing=8,
-            wrap=True,
+            on_select=lambda e: self._on_domain_change(),
+            bgcolor=THEME["surface"],
+            color=THEME["text"],
+            border=ft.OutlineInputBorder(
+                border_radius=10,
+                side=ft.BorderSide(1, THEME["border"]),
+            ),
+            text_size=13,
+            content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
         )
 
         # Method toggle
@@ -277,8 +287,7 @@ class PromptEnhancerApp:
                     ft.Container(height=4),
                     self.input_field,
                     ft.Container(height=8),
-                    ft.Text("Quick examples", size=11, color=THEME["text_muted"]),
-                    example_chips,
+                    self.domain_dropdown,
                     ft.Container(height=4),
                     ft.Row(
                         controls=[clear_btn, self.enhance_btn],
@@ -602,11 +611,15 @@ class PromptEnhancerApp:
 
     # ── Actions ────────────────────────────────────────────────────
 
-    def _set_example(self, text: str) -> None:
-        """Fill the input with an example prompt."""
-        self.input_field.value = text
-        self.page.run_task(self.input_field.focus)
-        self.input_field.update()
+    def _on_domain_change(self) -> None:
+        """Handle domain dropdown change."""
+        val = self.domain_dropdown.value
+        if val == "auto":
+            self.selected_domain = None
+            self._set_status("Domain: auto-detect")
+        else:
+            self.selected_domain = val
+            self._set_status(f"Domain: {val}")
 
     def _on_method_change(self, e) -> None:
         """Handle method toggle change."""
@@ -653,6 +666,7 @@ class PromptEnhancerApp:
                 prompt,
                 use_llm=self.method_toggle.value,
                 llm_config=self.llm_config,
+                domain=self.selected_domain,
             )
             self.result = result
             self._display_result(result)
@@ -679,6 +693,11 @@ class PromptEnhancerApp:
 
     def _display_result(self, result: enhancer.EnhancementResult) -> None:
         """Display the enhancement result."""
+        # Sync dropdown with auto-detected domain
+        if self.selected_domain is None:
+            self.domain_dropdown.value = result.domain
+            self.domain_dropdown.update()
+
         # Update badges
         dom_color = domain_color(result.domain)
         self.domain_badge.content = ft.Row([

@@ -79,12 +79,13 @@ def _parse_sections_from_text(text: str) -> dict[str, str]:
     return sections
 
 
-def enhance_with_llm(raw_prompt: str, config: Optional[LLMConfig] = None) -> Optional[EnhancementResult]:
+def enhance_with_llm(raw_prompt: str, config: Optional[LLMConfig] = None, domain: Optional[str] = None) -> Optional[EnhancementResult]:
     """Enhance a prompt using a local LLM (LM Studio compatible API)."""
     if config is None:
         config = LLMConfig()
 
-    domain = templates.detect_domain(raw_prompt)
+    if domain is None:
+        domain = templates.detect_domain(raw_prompt)
 
     try:
         response = requests.post(
@@ -130,7 +131,7 @@ def enhance_with_llm(raw_prompt: str, config: Optional[LLMConfig] = None) -> Opt
 
 # ── Public API ───────────────────────────────────────────────────────
 
-def enhance(raw_prompt: str, use_llm: bool = True, llm_config: Optional[LLMConfig] = None) -> EnhancementResult:
+def enhance(raw_prompt: str, use_llm: bool = True, llm_config: Optional[LLMConfig] = None, domain: Optional[str] = None) -> EnhancementResult:
     """
     Enhance a raw prompt into a structured, robust prompt.
 
@@ -138,15 +139,17 @@ def enhance(raw_prompt: str, use_llm: bool = True, llm_config: Optional[LLMConfi
         raw_prompt: The simple/lazy prompt to enhance.
         use_llm: Try the LLM first (falls back to template if unavailable).
         llm_config: LLM connection settings.
+        domain: Optional domain override (auto-detected if None).
 
     Returns:
         EnhancementResult with the enhanced prompt and metadata.
     """
     raw_prompt = raw_prompt.strip()
-    domain = templates.detect_domain(raw_prompt)
+    if domain is None:
+        domain = templates.detect_domain(raw_prompt)
 
     if use_llm:
-        result = enhance_with_llm(raw_prompt, llm_config)
+        result = enhance_with_llm(raw_prompt, llm_config, domain=domain)
         if result is not None:
             return result
 

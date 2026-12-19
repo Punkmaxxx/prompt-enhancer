@@ -558,7 +558,6 @@ class PromptEnhancerApp:
             ],
             actions_alignment=ft.MainAxisAlignment.END,
             bgcolor=THEME["surface"],
-            border=ft.Border.all(1, THEME["border"]),
         )
 
     def _open_settings(self) -> None:

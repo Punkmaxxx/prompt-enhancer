@@ -86,7 +86,7 @@ def section_title(text: str, color=C_CYAN):
     """Add a coloured section title."""
     dpg.add_text(text, color=color)
     dpg.add_separator()
-    dpg.add_spacing(count=2)
+    dpg.add_spacer(height=10)
 
 
 def info_row(label: str, tag: str):
@@ -175,12 +175,12 @@ def build_controls_window():
         dpg.add_text("Text Input (single line)", color=C_MUTED)
         dpg.add_input_text(label="Name", hint="Enter your name...", width=-1,
                            callback=lambda s, a: dpg.set_value("status_text", f"Name: {a}"))
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         dpg.add_text("Text Input (multiline)", color=C_MUTED)
         dpg.add_input_text(label="Message", multiline=True, height=80, width=-1,
                            default_value="This is a\nmultiline text input.")
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         # Combo / Dropdown
         dpg.add_text("Dropdown / Combo Box", color=C_MUTED)
@@ -188,14 +188,14 @@ def build_controls_window():
                              "option_c|Option C", "option_d|Option D"],
                       default_value="option_a|Option A", width=-1,
                       callback=lambda s, a: dpg.set_value("status_text", f"Selected: {a}"))
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         # Radio buttons
         dpg.add_text("Radio Buttons", color=C_MUTED)
         dpg.add_radio_button(items=["Easy", "Medium", "Hard", "Expert"],
                              default_value="Easy", horizontal=True,
                              callback=lambda s, a: dpg.set_value("status_text", f"Difficulty: {a}"))
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         # Checkboxes
         dpg.add_text("Checkboxes / Toggles", color=C_MUTED)
@@ -203,7 +203,7 @@ def build_controls_window():
             dpg.add_checkbox(label="Option 1", default_value=True)
             dpg.add_checkbox(label="Option 2", default_value=False)
             dpg.add_checkbox(label="Option 3", default_value=True)
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         # List box
         dpg.add_text("List Box", color=C_MUTED)
@@ -212,7 +212,7 @@ def build_controls_window():
                         num_items=4, width=-1,
                         callback=lambda s, a: dpg.set_value("status_text", f"List: {a}"))
 
-        dpg.add_spacing(count=2)
+        dpg.add_spacer(height=10)
         section_title("Numeric Inputs", C_GREEN)
 
         # Sliders
@@ -225,9 +225,9 @@ def build_controls_window():
                            max_value=100, width=-1,
                            callback=lambda s, a: dpg.set_value("status_text",
                                                                f"Int: {a}"))
-        dpg.add_slider_float(label="Range (multi)", default_value=(0.2, 0.8),
-                             min_value=0.0, max_value=1.0, width=-1)
-        dpg.add_spacing()
+        dpg.add_slider_floatx(label="Range (multi)", default_value=(0.2, 0.8),
+                              min_value=0.0, max_value=1.0, width=-1)
+        dpg.add_spacer()
 
         # Drag inputs
         dpg.add_text("Drag Inputs", color=C_MUTED)
@@ -235,12 +235,12 @@ def build_controls_window():
             dpg.add_drag_float(label="X", default_value=0.0, speed=0.1, width=100)
             dpg.add_drag_float(label="Y", default_value=0.0, speed=0.1, width=100)
             dpg.add_drag_float(label="Z", default_value=0.0, speed=0.1, width=100)
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         dpg.add_text("3D Slider", color=C_MUTED)
         dpg.add_3d_slider(default_value=(0.0, 0.0, 0.0), max_x=1.0, max_y=1.0, width=-1)
 
-        dpg.add_spacing(count=2)
+        dpg.add_spacer(height=10)
         section_title("Color & Date", C_PURPLE)
 
         # Color picker
@@ -252,7 +252,7 @@ def build_controls_window():
             dpg.add_color_button(label="Color Button", default_value=(63, 185, 80, 255),
                                  callback=lambda: dpg.set_value("status_text", "Color picked"))
 
-        dpg.add_spacing()
+        dpg.add_spacer()
         dpg.add_date_picker(label="Date Picker", width=-1,
                             callback=lambda s, a: dpg.set_value("status_text",
                                                                 f"Date: {a}"))
@@ -272,7 +272,7 @@ def build_buttons_window():
             dpg.add_button(label="◉ With Icon", width=120,
                            callback=lambda: dpg.set_value("status_text", "Icon button"))
 
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         with dpg.group(horizontal=True):
             dpg.add_button(label="✅ Success", width=110,
@@ -282,17 +282,17 @@ def build_buttons_window():
             dpg.add_button(label="❌ Danger", width=110,
                            callback=lambda: dpg.set_value("status_text", "Danger!"))
 
-        dpg.add_spacing()
+        dpg.add_spacer()
         dpg.add_color_button(label="🎨 Color Button", default_value=(88, 166, 255, 255),
                              width=-1, callback=lambda: dpg.set_value("status_text", "Color button!"))
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         # Progress
         section_title("Progress Indicators", C_GREEN)
 
         dpg.add_text("Determinate Progress", color=C_MUTED)
         dpg.add_progress_bar(tag="progress_det", default_value=0.0, width=-1)
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         dpg.add_text("Loading Simulation", color=C_MUTED)
         with dpg.group(horizontal=True):
@@ -320,7 +320,7 @@ def build_plot_window():
                 dpg.add_line_series(x_data, sin_data, label="sin(x)")
                 dpg.add_line_series(x_data, cos_data, label="cos(x)")
 
-        dpg.add_spacing()
+        dpg.add_spacer()
 
         section_title("Bar Chart & Scatter", C_ORANGE)
 
@@ -336,7 +336,7 @@ def build_plot_window():
                 dpg.add_bar_series(categories, values, label="Sales", weight=0.6)
                 dpg.add_scatter_series(scatter_x, scatter_y, label="Samples")
 
-        dpg.add_spacing()
+        dpg.add_spacer()
         section_title("Stem & Shade", C_PINK)
 
         stem_n = 50
@@ -422,7 +422,7 @@ def build_table_window():
                     dpg.add_text(stock)
                     dpg.add_text(rating)
 
-        dpg.add_spacing()
+        dpg.add_spacer()
         info_row("Rows", "table_rows")
         info_row("Columns", "table_cols")
         dpg.set_value("table_rows", "8")
@@ -482,24 +482,24 @@ def build_tabs_window():
         with dpg.tab_bar():
             with dpg.tab(label="Tab A"):
                 dpg.add_text("Content of Tab A", color=C_ACCENT)
-                dpg.add_spacing()
+                dpg.add_spacer()
                 with dpg.group(horizontal=True):
                     dpg.add_button(label="Action A1", width=120)
                     dpg.add_button(label="Action A2", width=120)
 
             with dpg.tab(label="Tab B"):
                 dpg.add_text("Content of Tab B", color=C_GREEN)
-                dpg.add_spacing()
+                dpg.add_spacer()
                 dpg.add_slider_float(label="Parameter", default_value=0.5, width=-1)
                 dpg.add_checkbox(label="Enable Feature", default_value=True)
 
             with dpg.tab(label="Tab C"):
                 dpg.add_text("Content of Tab C", color=C_ORANGE)
-                dpg.add_spacing()
+                dpg.add_spacer()
                 dpg.add_radio_button(items=["View 1", "View 2", "View 3"],
                                      horizontal=True)
 
-        dpg.add_spacing(count=2)
+        dpg.add_spacer(height=10)
         section_title("Collapsing Headers", C_ACCENT)
 
         with dpg.collapsing_header(label="▶ System Info", default_open=False):
@@ -524,7 +524,7 @@ def build_tabs_window():
             dpg.add_text("• Backup cron job      [idle]", color=C_MUTED)
             dpg.add_text("• Report generation    [complete]", color=C_GREEN)
 
-        dpg.add_spacing(count=2)
+        dpg.add_spacer(height=10)
         section_title("Tooltips", C_PURPLE)
 
         with dpg.group(horizontal=True):
@@ -547,9 +547,9 @@ def build_status_bar():
         with dpg.group(horizontal=True):
             dpg.add_text(tag="status_text", default_value="🟢 Ready — explore the showcase!",
                          color=C_TEXT)
-            dpg.add_spacing(width=-1)
+            dpg.add_spacer(width=-1)
             dpg.add_text("FPS: —", tag="fps_display", color=C_MUTED)
-            dpg.add_spacing(width=12)
+            dpg.add_spacer(width=12)
             dpg.add_text("DPG Feature Showcase v1.0", color=C_MUTED)
 
 

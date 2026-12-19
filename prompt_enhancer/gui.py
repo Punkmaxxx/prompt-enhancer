@@ -101,8 +101,6 @@ class PromptEnhancerApp:
                 surface=THEME["surface"],
                 on_surface=THEME["text"],
                 surface_container_highest=THEME["surface"],
-                background=THEME["bg"],
-                on_background=THEME["text"],
                 outline=THEME["border"],
                 outline_variant=THEME["border"],
             ),

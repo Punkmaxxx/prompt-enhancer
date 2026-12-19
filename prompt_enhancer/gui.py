@@ -223,7 +223,7 @@ class PromptEnhancerApp:
             active_color=THEME["green"],
             active_track_color="rgba(63,185,80,0.2)",
             inactive_track_color=THEME["border"],
-            thumb_color={ft.MaterialState.SELECTED: THEME["green"]},
+            thumb_color={ft.ControlState.SELECTED: THEME["green"]},
             on_change=self._on_method_change,
         )
 

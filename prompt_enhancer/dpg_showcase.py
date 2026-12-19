@@ -253,7 +253,7 @@ def build_controls_window():
                                  callback=lambda: dpg.set_value("status_text", "Color picked"))
 
         dpg.add_spacer()
-        dpg.add_date_picker(label="Date Picker", width=-1,
+        dpg.add_date_picker(label="Date Picker",
                             callback=lambda s, a: dpg.set_value("status_text",
                                                                 f"Date: {a}"))
 

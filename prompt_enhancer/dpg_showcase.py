@@ -457,12 +457,13 @@ def build_nodes_window():
             with dpg.node(label="Process", tag="process_node", pos=(220, 30)):
                 with dpg.node_attribute(tag="proc_in", attribute_type=dpg.mvNode_Attr_Input):
                     dpg.add_text("◄ Input", color=C_ACCENT)
+                with dpg.node_attribute(tag="proc_params", attribute_type=dpg.mvNode_Attr_Static):
+                    dpg.add_text("Parameters", color=C_MUTED)
+                    dpg.add_input_float(label="Threshold", default_value=0.5, width=120)
+                    dpg.add_combo(items=["smooth|Smooth", "normalize|Normalize", "fft|FFT"],
+                                  default_value="smooth|Smooth", width=120)
                 with dpg.node_attribute(tag="proc_out", attribute_type=dpg.mvNode_Attr_Output):
                     dpg.add_text("► Filtered", color=C_ORANGE)
-                dpg.add_separator()
-                dpg.add_input_float(label="Threshold", default_value=0.5, width=120)
-                dpg.add_combo(items=["smooth|Smooth", "normalize|Normalize", "fft|FFT"],
-                              default_value="smooth|Smooth", width=120)
 
             # Output node
             with dpg.node(label="Display", tag="display_node", pos=(440, 60)):
